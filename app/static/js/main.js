@@ -41,9 +41,7 @@ function nextWord() {
 
 function fit(el, text) {
   el.textContent = text;
-  el.classList.toggle("long", text.length > 8);
-  el.classList.toggle("xl", text.length > 14);
-  el.classList.toggle("xxl", text.length > 20);
+  el.style.setProperty("--len", Math.max(...text.split(" ").map((w) => w.length)));
 }
 
 function showView(v) {

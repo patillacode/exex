@@ -103,19 +103,15 @@ h2 { font-size: clamp(2rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.05; 
 .label { color: var(--paper); font-size: 1.5rem; font-weight: 800; text-align: center; text-wrap: balance; }
 .holder { font-size: 1rem; color: var(--muted); }
 
+/* --len is the longest word's length: size so that word fits one line. */
 .word {
+  --fit: calc((min(100vw, 34rem) - 2.5rem) / (var(--len, 6) * 0.8));
   flex: 1; display: grid; place-items: center; text-align: center;
-  font-size: clamp(3.5rem, 29vw, 7.25rem); font-weight: 800; line-height: 1;
+  font-size: clamp(1.5rem, var(--fit), 7.25rem); font-weight: 800; line-height: 1;
   letter-spacing: -0.02em; text-transform: uppercase;
-  overflow-wrap: anywhere; hyphens: auto; text-wrap: balance;
+  overflow-wrap: break-word; text-wrap: balance;
 }
-.word.long { font-size: clamp(2.75rem, 15vw, 4.75rem); }
-.word.xl { font-size: clamp(2.25rem, 11vw, 3.5rem); }
-.word.xxl { font-size: clamp(1.9rem, 9vw, 2.75rem); }
-.word.small { flex: none; padding: 0.5rem 0; font-size: clamp(2.5rem, 15vw, 4.25rem); }
-.word.small.long { font-size: clamp(2.25rem, 11vw, 3.25rem); }
-.word.small.xl { font-size: clamp(1.9rem, 8.5vw, 2.75rem); }
-.word.small.xxl { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+.word.small { flex: none; padding: 0.5rem 0; font-size: clamp(1.5rem, var(--fit), 4.25rem); }
 
 /* Buttons */
 .btn {
