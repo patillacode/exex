@@ -1,22 +1,9 @@
-FROM python:3.10-slim
-
-# Set work directory
+FROM python:3.13-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 WORKDIR /app
-
-# Set environment variables
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PORT=5054
-
-# Install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy project files
-COPY . .
-
-# Expose default port
+ENV PORT=5054 UV_COMPILE_BYTECODE=1 PYTHONUNBUFFERED=1
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
+COPY app ./app
 EXPOSE ${PORT}
-
-# Run with waitress production WSGI server (shell form to resolve $PORT at runtime)
-CMD waitress-serve --host=0.0.0.0 --port=${PORT} --call app:create_app
+CMD .venv/bin/waitress-serve --host=0.0.0.0 --port=${PORT} --call app:create_app
