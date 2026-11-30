@@ -13,10 +13,10 @@ down:
 restart:
     docker compose restart
 
-# Pull latest images and recreate containers
+# Pull latest code, rebuild the image and recreate the container
 [group('service')]
 update:
-    docker compose pull && docker compose up -d
+    git pull --ff-only && docker compose up -d --build
 
 # Follow container logs (optionally pass a service name)
 [group('service')]
