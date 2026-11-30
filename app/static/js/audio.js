@@ -10,7 +10,7 @@ export function unlock() {
   if (ctx.state === "suspended") ctx.resume();
 }
 
-function tone(freq, dur, type = "square", gain = 0.25) {
+function tone(freq, dur, type = "sine", gain = 0.2) {
   if (muted || !ctx) return;
   const o = ctx.createOscillator();
   const g = ctx.createGain();
@@ -23,15 +23,15 @@ function tone(freq, dur, type = "square", gain = 0.25) {
   o.stop(ctx.currentTime + dur);
 }
 
-// Beep gap shrinks exponentially from 1s to 120ms as progress goes 0 -> 1.
-const gap = (p) => 1000 * Math.pow(0.12, p);
+// Beep gap shrinks exponentially from 2s to ~250ms as progress goes 0 -> 1; pitch stays fixed.
+const gap = (p) => 2000 * Math.pow(0.125, p);
 
 // getProgress() -> 0..1; onBeep(progress) lets the UI pulse in sync.
 export function startBeeps(getProgress, onBeep) {
   stopBeeps();
   const loop = () => {
     const p = Math.min(getProgress(), 1);
-    tone(780 + p * 520, 0.07);
+    tone(800, 0.09);
     onBeep?.(p);
     timer = setTimeout(loop, gap(p));
   };

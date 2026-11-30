@@ -55,7 +55,7 @@ function pulse(p) {
   const now = performance.now();
   if (now - lastPulse < 340) return; // keep the flash under 3 Hz
   lastPulse = now;
-  const peak = reduced ? 0.1 : 0.18 + 0.5 * p;
+  const peak = reduced ? 0.05 : 0.06 + 0.14 * p;
   $("#pulse").animate([{ opacity: peak }, { opacity: 0 }], { duration: 420, easing: "ease-out" });
 }
 
