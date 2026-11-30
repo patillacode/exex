@@ -1,0 +1,12 @@
+[project]
+name = "exex"
+version = "2.0.0"
+description = "Expresión Exprés: party word game for a single phone"
+requires-python = ">=3.13"
+dependencies = ["flask>=3.1", "waitress>=3.0"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 88

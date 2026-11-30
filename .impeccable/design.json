@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: ExEx",
+  "extensions": {
+    "colorMeta": {
+      "violeta": { "role": "primary", "displayName": "Violeta", "canonical": "#8e73ff", "tonalRamp": ["#1b1140", "#2e2073", "#3a2a9a", "#5a45cc", "#8e73ff", "#aa94ff", "#c9bcff", "#ebe6ff"] },
+      "naranja": { "role": "secondary", "displayName": "Naranja", "canonical": "#ff9a2e", "tonalRamp": ["#2a1202", "#5c2a08", "#9a4a0c", "#d9710f", "#ff9a2e", "#ffb45f", "#ffd09a", "#fff0dc"] },
+      "ink": { "role": "neutral", "displayName": "Night Ink", "canonical": "#120e24", "tonalRamp": ["#080614", "#120e24", "#1d1640", "#2e2757", "#4a4373", "#7a739f", "#b8b0d6", "#f6f2ff"] },
+      "paper": { "role": "neutral", "displayName": "Moon Paper", "canonical": "#f6f2ff", "tonalRamp": ["#120e24", "#3a3552", "#6b6585", "#9a94b5", "#b8b0d6", "#d4cee9", "#e8e3f7", "#f6f2ff"] }
+    },
+    "typographyMeta": {
+      "word": { "displayName": "Word", "purpose": "The word to act out, largest element on every screen." },
+      "headline": { "displayName": "Headline", "purpose": "View headings." },
+      "title": { "displayName": "Title", "purpose": "Action labels and goal label." },
+      "body": { "displayName": "Body", "purpose": "Hints, 30ch max." },
+      "label": { "displayName": "Label", "purpose": "Field labels, HUD team names." }
+    },
+    "shadows": [
+      { "name": "button-lift", "value": "0 10px 24px -8px color-mix(in oklab, var(--t) 60%, black)", "purpose": "Soft team glow under the primary button." },
+      { "name": "focus-ring", "value": "0 0 0 3px #f6f2ff", "purpose": "Focus on team fields; other elements use a 3px outline offset 3px." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Button press and ground colour change." },
+      { "name": "ground-shift", "value": "background-color 0.45s", "purpose": "Ground follows the holding team." },
+      { "name": "pulse", "value": "opacity peak to 0, 420ms ease-out, min 340ms apart", "purpose": "Edge heartbeat, peak 0.06 + 0.14 x progress; 0.05 with reduced motion." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Giant pill in the holding team's colour, pinned to the bottom.",
+      "html": "<button class=\"ds-btn-primary\">Adivinada</button>",
+      "css": ".ds-btn-primary { display:flex; align-items:center; justify-content:center; min-height:72px; padding:12px 24px; border-radius:999px; border:3px solid transparent; background:#8e73ff; color:#0f0a24; font:800 1.4rem/1.1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing:-0.01em; box-shadow:0 10px 24px -8px color-mix(in oklab, #8e73ff 60%, black); transition:transform .15s; } .ds-btn-primary:active { transform:scale(.97); } .ds-btn-primary:focus-visible { outline:3px solid #f6f2ff; outline-offset:3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill with a paper stroke.",
+      "html": "<button class=\"ds-btn-ghost\">No vale</button>",
+      "css": ".ds-btn-ghost { min-height:72px; padding:12px 24px; border-radius:999px; border:3px solid color-mix(in oklab, #f6f2ff 35%, transparent); background:color-mix(in oklab, #f6f2ff 6%, transparent); color:#f6f2ff; font:800 1.4rem/1.1 'Bricolage Grotesque', system-ui, sans-serif; } .ds-btn-ghost:active { transform:scale(.97); } .ds-btn-ghost:focus-visible { outline:3px solid #f6f2ff; outline-offset:3px; }"
+    },
+    {
+      "name": "Team Field",
+      "kind": "input",
+      "refersTo": "team-field",
+      "description": "Team name input with a team-colour stroke.",
+      "html": "<div class=\"ds-team\"><label>Equipo 1</label><input value=\"Violeta\"></div>",
+      "css": ".ds-team { display:grid; gap:4px; padding:8px 16px; border-radius:20px; border:3px solid #8e73ff; background:color-mix(in oklab, #8e73ff 14%, #120e24); color:#f6f2ff; font-family:'Bricolage Grotesque', system-ui, sans-serif; } .ds-team label { font:600 .85rem/1.4 inherit; color:#b8b0d6; } .ds-team input { background:none; border:0; outline:0; color:inherit; font:800 1.6rem/1.4 inherit; } .ds-team:focus-within { box-shadow:0 0 0 3px #f6f2ff; }"
+    },
+    {
+      "name": "Duration Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Selected state inverts to solid paper.",
+      "html": "<span class=\"ds-chip\">60 s</span>",
+      "css": ".ds-chip { display:inline-grid; padding:12px 24px; border-radius:16px; border:3px solid #f6f2ff; background:#f6f2ff; color:#0f0a24; font:800 1.1rem/1.4 'Bricolage Grotesque', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Word",
+      "kind": "custom",
+      "description": "The signature element: huge uppercase word.",
+      "html": "<div class=\"ds-word\">Paraguas</div>",
+      "css": ".ds-word { color:#f6f2ff; text-align:center; text-transform:uppercase; font:800 4rem/1 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing:-0.02em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Phone Is the Bomb",
+    "overview": "One phone, passed round a table in a dim room. The whole screen belongs to the team holding it: the ground is a deep ink tinted toward that team's colour, the word is read at arm's length in near-white capitals, and a soft edge pulse in the team colour throbs faster as time runs out. There is no visible countdown; the colour and the beeps carry the pressure.",
+    "keyCharacteristics": [
+      "Active team's colour floods the ground and pulse; setup uses a neutral violet-ink ground.",
+      "Colourblind-safe fixed pair, Violeta and Naranja, taken from the logo.",
+      "Huge uppercase word at 29vw max 7.25rem, stepped down by length class.",
+      "Pill buttons at 72px minimum height, 3px strokes, no cards.",
+      "Single family, Bricolage Grotesque, weights 800 and 600."
+    ],
+    "rules": [
+      { "name": "The Team Flood Rule", "body": "Colour belongs to the team holding the phone: set data-team on body and everything follows via --t and --t-deep.", "section": "colors" },
+      { "name": "The Bright-Fill Ink Rule", "body": "Text on a bright fill is On-Bright Ink, never Moon Paper.", "section": "colors" },
+      { "name": "The Arm's-Length Rule", "body": "The word is the largest thing on screen at every state; scale steps down only for long words.", "section": "typography" },
+      { "name": "The Heartbeat Rule", "body": "The pulse layer flashes under 3 Hz, peak 0.06 + 0.14 x progress; reduced motion pins the peak at 0.05.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the app dark only; color-scheme: dark.",
+      "Do drive every team-dependent surface from --t / --t-deep via body[data-team].",
+      "Do keep each tap target at 48px or more, primary actions at 72px, and the main action in the bottom thumb zone.",
+      "Do use drawn SVG icons, never glyph characters.",
+      "Do keep the pulse under 3 Hz and honour prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't show a visible countdown; pressure is colour and sound only.",
+      "Don't use card grids, dashboard chrome or hard offset shadows.",
+      "Don't use a light theme or a third team colour; the Violeta and Naranja pair is fixed for colourblind safety.",
+      "Don't set text on a bright fill in light text."
+    ]
+  }
+}
