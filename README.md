@@ -37,3 +37,5 @@ docker compose up -d --build
 `.env` only needs `PORT` (default 5054); compose requires the file to exist. Health check at `/health`. Compose labels register the service with Uptime Kuma and Homepage.
 
 Rules reference: `rules.txt`. Word list: `app/static/words.json` (uppercase, deduplicated).
+
+Source: https://forgejo.patilla.es/patillacode/exex (mirrored to GitHub).
