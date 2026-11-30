@@ -21,7 +21,7 @@
   --paper: #f6f2ff;
   --muted: #b8b0d6;
   --violet: #8e73ff;
-  --violet-deep: #261a6e;
+  --violet-deep: #3a2a9a;
   --orange: #ff9a2e;
   --orange-deep: #5c2a08;
   --on-bright: #0f0a24;
@@ -83,9 +83,9 @@ button { cursor: pointer; touch-action: manipulation; }
 .score[data-t="0"] b { color: var(--violet); }
 .score[data-t="1"] b { color: var(--orange); }
 .score.holds .name { color: var(--paper); }
-.goal { display: grid; justify-items: center; line-height: 1; color: var(--muted); }
-.goal small { font-size: 0.7rem; }
-.goal span { font-weight: 800; font-size: 1.1rem; }
+.goal { display: grid; justify-items: center; line-height: 1.05; color: var(--paper); }
+.goal small { font-size: 0.8rem; color: var(--muted); }
+.goal span { font-weight: 800; font-size: 1.25rem; }
 .icon-btn {
   display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
   border: 2px solid color-mix(in oklab, var(--paper) 25%, transparent);
@@ -100,12 +100,12 @@ button { cursor: pointer; touch-action: manipulation; }
 .actions.duo { grid-template-columns: 1fr 1.25fr; }
 h2 { font-size: clamp(2rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
 .hint { color: var(--muted); max-width: 30ch; text-wrap: pretty; }
-.label { color: var(--muted); font-size: 1.1rem; }
-.holder { font-size: 1.1rem; color: var(--paper); }
+.label { color: var(--paper); font-size: 1.5rem; font-weight: 800; text-align: center; text-wrap: balance; }
+.holder { font-size: 1rem; color: var(--muted); }
 
 .word {
   flex: 1; display: grid; place-items: center; text-align: center;
-  font-size: clamp(3.5rem, 24vw, 6rem); font-weight: 800; line-height: 1;
+  font-size: clamp(3.5rem, 29vw, 7.25rem); font-weight: 800; line-height: 1;
   letter-spacing: -0.02em; text-transform: uppercase;
   overflow-wrap: anywhere; hyphens: auto; text-wrap: balance;
 }
@@ -127,8 +127,7 @@ h2 { font-size: clamp(2rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.05; 
 }
 .btn small { flex-basis: 100%; text-align: center; font-weight: 600; font-size: 0.9rem; opacity: 0.8; margin-top: -0.35rem; }
 .btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--t); color: var(--on-bright); box-shadow: 0 6px 0 color-mix(in oklab, var(--t) 55%, black); }
-.btn.primary:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in oklab, var(--t) 55%, black); }
+.btn.primary { background: var(--t); color: var(--on-bright); box-shadow: 0 10px 24px -8px color-mix(in oklab, var(--t) 60%, black); }
 .btn.ghost { border-color: color-mix(in oklab, var(--paper) 35%, transparent); background: color-mix(in oklab, var(--paper) 6%, transparent); }
 .btn:disabled { opacity: 0.5; }
 .link { background: none; border: 0; padding: 0.75rem; color: var(--muted); text-decoration: underline; text-underline-offset: 0.3em; font-weight: 600; }
@@ -177,7 +176,9 @@ h2 { font-size: clamp(2rem, 9vw, 2.75rem); font-weight: 800; line-height: 1.05; 
 }
 #recap .dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--c); }
 #recap b { text-transform: uppercase; }
-#recap .ex { font-weight: 800; }
+#recap .ex { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 800; }
+#winner { font-size: clamp(2.25rem, 12.5vw, 3.75rem); line-height: 1; margin-top: 0.5rem; overflow-wrap: anywhere; }
+[data-view="result"] h2 { font-size: clamp(2.5rem, 13vw, 4rem); }
 
 /* Dialogs */
 dialog {
@@ -204,3 +205,4 @@ dialog .btn { min-height: 3.75rem; font-size: 1.15rem; }
 }
 
 .duo .btn { flex-wrap: nowrap; font-size: 1.2rem; padding-inline: 1rem; }
+dialog form { display: grid; }

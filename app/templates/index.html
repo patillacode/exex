@@ -6,6 +6,8 @@
   <meta name="description" content="Expresión Exprés: el juego de palabras por equipos con una sola pantalla">
   <meta name="theme-color" content="#120e24">
   <title>ExEx · Expresión Exprés</title>
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
   <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 </head>
@@ -26,7 +28,7 @@
   <header id="hud" hidden>
     <button id="menu-btn" class="icon-btn" type="button" aria-label="Menú"><svg width="26" height="26"><use href="#i-menu"/></svg></button>
     <div class="score" data-t="0"><span class="name"></span><b>0</b></div>
-    <div class="goal" aria-label="Puntos para ganar"><small>a</small><span id="goal">7</span></div>
+    <div class="goal" aria-label="Puntos para ganar"><small>meta</small><span id="goal">7</span></div>
     <div class="score" data-t="1"><span class="name"></span><b>0</b></div>
   </header>
 
@@ -105,7 +107,7 @@
 
   <section data-view="result" class="view" hidden>
     <div class="center">
-      <h2>Fin de la ronda</h2>
+      <h2 id="res-title"></h2>
       <p class="hint" id="res-next"></p>
     </div>
     <div class="actions">
@@ -146,5 +148,6 @@
 </dialog>
 
 <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

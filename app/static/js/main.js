@@ -138,7 +138,9 @@ function render() {
     fit($("#ex-word"), s.word);
     $("#ex-hint").textContent = `${name(scorer)} tiene un intento para acertarla. Quien tiene el móvil no juega.`;
   } else if (phase === "result") {
-    $("#res-next").textContent = `La siguiente ronda la empieza ${name(scorer)}.`;
+    const last = s.rounds[s.rounds.length - 1];
+    $("#res-title").textContent = `Explotó ${name(last.loser)}`;
+    $("#res-next").textContent = `+1 ${name(scorer)}${last.extra ? " y +1 de punto extra" : ", sin punto extra"}. La siguiente ronda la empieza ${name(scorer)}.`;
   } else if (phase === "over") {
     $("#winner").textContent = `¡Gana ${name(s.winner)}!`;
     renderRecap();
@@ -161,11 +163,21 @@ function renderRecap() {
       what.append(b, ` · explotó ${name(r.loser)}`);
       const ex = document.createElement("span");
       ex.className = "ex";
-      ex.textContent = r.extra === null ? "" : r.extra ? "extra ✓" : "extra ✗";
+      if (r.extra !== null) ex.append("extra", icon(r.extra ? "i-check" : "i-x"));
       li.append(dot, what, ex);
       return li;
     })
   );
+}
+
+function icon(id) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", "#" + id);
+  svg.append(use);
+  return svg;
 }
 
 function confetti() {
