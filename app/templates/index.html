@@ -1,38 +1,153 @@
-{% extends "base.html" %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Expresión Exprés: el juego de palabras por equipos con una sola pantalla">
+  <meta name="theme-color" content="#120e24">
+  <title>ExEx · Expresión Exprés</title>
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12" transform="translate(0 -3)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-{% block title %}ExEx - ¡Bienvenido!{% endblock %}
+<div id="pulse" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
 
-{% block content %}
-<div class="welcome-container">
-    <div class="card">
-        <div class="card-header">
-            <h2 class="">¡Bienvenido a ExEx!</h2>
-        </div>
-        <div class="card-body">
-            <p class="intro-text">
-                Expresión Exprés es un juego de palabras donde dos equipos compiten por adivinar palabras o expresiones.
-                Pasad el dispositivo entre los equipos para jugar.
-            </p>
+<main id="app">
+  <header id="hud" hidden>
+    <button id="menu-btn" class="icon-btn" type="button" aria-label="Menú"><svg width="26" height="26"><use href="#i-menu"/></svg></button>
+    <div class="score" data-t="0"><span class="name"></span><b>0</b></div>
+    <div class="goal" aria-label="Puntos para ganar"><small>meta</small><span id="goal">7</span></div>
+    <div class="score" data-t="1"><span class="name"></span><b>0</b></div>
+  </header>
 
-            <div class="game-rules">
-                <h3>Reglas básicas:</h3>
-                <ul>
-                    <li>Dos equipos compiten para adivinar palabras.</li>
-                    <li>El cronómetro emitirá sonidos cada vez más rápidos.</li>
-                    <li>Al describir la palabra, NO puedes usar:
-                        <ul>
-                            <li>Rimas o palabras que suenen igual</li>
-                            <li>Raíces o partes de la palabra</li>
-                        </ul>
-                    </li>
-                    <li>Gana el equipo que primero alcance los puntos establecidos.</li>
-                </ul>
-            </div>
+  <section data-view="setup" class="view" hidden>
+    <h1 class="wordmark">Ex<span>Ex</span></h1>
+    <p class="tag">Expresión Exprés</p>
+    <form id="setup-form">
+      <div class="team-field" data-t="0">
+        <label for="n0">Equipo 1</label>
+        <input id="n0" maxlength="14" autocomplete="off" required>
+      </div>
+      <div class="team-field" data-t="1">
+        <label for="n1">Equipo 2</label>
+        <input id="n1" maxlength="14" autocomplete="off" required>
+      </div>
+      <div class="stepper">
+        <span id="target-label">Puntos para ganar</span>
+        <button class="icon-btn" type="button" data-step="-1" aria-label="Menos puntos"><svg width="24" height="24"><use href="#i-minus"/></svg></button>
+        <output id="target" aria-labelledby="target-label">7</output>
+        <button class="icon-btn" type="button" data-step="1" aria-label="Más puntos"><svg width="24" height="24"><use href="#i-plus"/></svg></button>
+      </div>
+      <fieldset class="chips">
+        <legend>Duración de la ronda</legend>
+        <label><input type="radio" name="dur" value="short"><span>Corta<small>20–45 s</small></span></label>
+        <label><input type="radio" name="dur" value="normal" checked><span>Normal<small>30–75 s</small></span></label>
+        <label><input type="radio" name="dur" value="long"><span>Larga<small>45–110 s</small></span></label>
+      </fieldset>
+      <div class="actions">
+        <button class="btn primary" type="submit">Jugar</button>
+        <button class="btn ghost" id="continue" type="button" hidden>Continuar partida</button>
+        <button class="link" id="howto" type="button">Cómo se juega</button>
+      </div>
+    </form>
+  </section>
 
-            <div class="action-buttons">
-                <a href="{{ url_for('game.setup') }}" class="btn btn-primary">Comenzar Juego</a>
-            </div>
-        </div>
+  <section data-view="ready" class="view" hidden>
+    <div class="center">
+      <h2 id="ready-title">Turno de</h2>
+      <p class="hint">Pasa el móvil a quien va a describir. El tiempo corre desde que se vea la palabra.</p>
     </div>
-</div>
-{% endblock %}
+    <div class="actions"><button class="btn primary" id="go" type="button">Ver palabra</button></div>
+  </section>
+
+  <section data-view="playing" class="view" hidden>
+    <p class="holder" id="play-holder"></p>
+    <p class="word" id="word" aria-live="polite"></p>
+    <div class="actions">
+      <button class="btn primary" id="guessed" type="button">¡Adivinada!<small>y pasa el móvil</small></button>
+    </div>
+  </section>
+
+  <section data-view="verify" class="view" hidden>
+    <p class="holder" id="ver-holder"></p>
+    <div class="center">
+      <p class="label" id="ver-label"></p>
+      <p class="word small" id="ver-word"></p>
+    </div>
+    <div class="actions duo">
+      <button class="btn ghost" id="nope" type="button"><svg width="26" height="26"><use href="#i-x"/></svg>No vale</button>
+      <button class="btn primary" id="ok" type="button"><svg width="26" height="26"><use href="#i-check"/></svg>Correcto</button>
+    </div>
+  </section>
+
+  <section data-view="extra" class="view" hidden>
+    <h2 id="boom"></h2>
+    <div class="center">
+      <p class="label" id="ex-label"></p>
+      <p class="word small" id="ex-word"></p>
+      <p class="hint" id="ex-hint"></p>
+    </div>
+    <div class="actions duo">
+      <button class="btn ghost" id="ex-no" type="button"><svg width="26" height="26"><use href="#i-x"/></svg>Fallaron</button>
+      <button class="btn primary" id="ex-yes" type="button"><svg width="26" height="26"><use href="#i-check"/></svg>Acertaron</button>
+    </div>
+  </section>
+
+  <section data-view="result" class="view" hidden>
+    <div class="center">
+      <h2 id="res-title"></h2>
+      <p class="hint" id="res-next"></p>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="next" type="button">Siguiente ronda</button>
+      <button class="btn ghost" data-undo type="button"><svg width="24" height="24"><use href="#i-undo"/></svg>Deshacer</button>
+    </div>
+  </section>
+
+  <section data-view="over" class="view" hidden>
+    <h2 id="winner"></h2>
+    <ol id="recap"></ol>
+    <div class="actions">
+      <button class="btn primary" id="rematch" type="button">Revancha</button>
+      <button class="btn ghost" id="new-config" type="button">Nueva configuración</button>
+      <button class="link" data-undo type="button">Deshacer último punto</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="menu">
+  <h2>Menú</h2>
+  <button class="btn ghost" id="snd" type="button"></button>
+  <button class="btn ghost" id="restart" type="button">Reiniciar partida</button>
+  <button class="btn ghost" id="leave" type="button">Nueva configuración</button>
+  <form method="dialog"><button class="btn primary">Volver al juego</button></form>
+</dialog>
+
+<dialog id="rules">
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li>Un equipo ve una palabra y la describe a su compañero. Nada de rimas, ni de decir parte de la palabra.</li>
+    <li>El cronómetro pita cada vez más rápido y nadie sabe cuándo suena el zumbido.</li>
+    <li>Si adivinan, tocan «Adivinada» y pasan el móvil. El otro equipo comprueba la palabra: «Correcto» y juega la suya, «No vale» y vuelve al equipo anterior.</li>
+    <li>Quien tenga el móvil cuando suene el zumbido pierde la ronda: el rival suma 1 punto y puede ganar otro acertando la palabra.</li>
+    <li>Gana el primero en llegar a los puntos marcados.</li>
+  </ul>
+  <form method="dialog"><button class="btn primary">Entendido</button></form>
+</dialog>
+
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+</body>
+</html>
